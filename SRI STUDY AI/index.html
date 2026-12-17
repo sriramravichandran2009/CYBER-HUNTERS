@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Study AI — Official Student Learning &amp; Exam Verification Portal</title>
+  <link rel="preconnect" href="https://en.wikipedia.org" crossorigin />
+  <link rel="preconnect" href="https://simple.wikipedia.org" crossorigin />
+  <link rel="preconnect" href="https://api.dictionaryapi.dev" crossorigin />
+  <link rel="preconnect" href="https://api.groq.com" crossorigin />
+  <link rel="preconnect" href="https://openrouter.ai" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated bioluminescent flow-field & aurora glow backdrop -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+  </div>
+
+  <!-- =========================================================
+       1. SIGN IN / CREATE ACCOUNT VIEW (GLASSMORPHISM LOGIN UI)
+       ========================================================= -->
+  <main id="authView" class="auth-shell">
+    <!-- Subtle Floating Study Icons Backdrop (Books, Pencil, Cap, Formulas) -->
+    <div class="auth-floating-icons" aria-hidden="true">
+      <span class="auth-float-icon af-1" title="Books">📚</span>
+      <span class="auth-float-icon af-2" title="Graduation Cap">🎓</span>
+      <span class="auth-float-icon af-3" title="Pencil">✏️</span>
+      <span class="auth-float-icon af-4" title="Math">∑</span>
+      <span class="auth-float-icon af-5" title="Geometry">📐</span>
+      <span class="auth-float-icon af-6" title="Science">⚛️</span>
+      <span class="auth-float-icon af-7" title="Sparkle">✨</span>
+      <span class="auth-float-icon af-8" title="Notes">📝</span>
+    </div>
+
+    <section class="auth-card" id="authCard">
+      <div class="auth-card-glow" aria-hidden="true"></div>
+
+      <!-- Small AI Brain / Sparkle Logo + Tagline -->
+      <div class="auth-header">
+        <div class="logo-orbit interactive-logo auth-brain-orbit" title="Tap AI Spark">
+          <div class="logo-ring-outer"></div>
+          <div class="logo-ring"></div>
+          <div class="logo-core morph-core">
+            <svg class="brand-emblem auth-brain-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M23 19C18 19 15 23 15 27.5C15 29.8 16 31.8 17.5 33.2C16.2 35 15.8 37.6 16.8 40C18.1 43.2 21.5 45 25 44.5C26.4 46.6 28.8 48 31.5 48V17C28.5 17 25.5 17.7 23 19Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.12)" />
+              <path d="M41 19C46 19 49 23 49 27.5C49 29.8 48 31.8 46.5 33.2C47.8 35 48.2 37.6 47.2 40C45.9 43.2 42.5 45 39 44.5C37.6 46.6 35.2 48 32.5 48V17C35.5 17 38.5 17.7 41 19Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.12)" />
+              <path class="emblem-star" d="M51 8L52.6 12.4L57 14L52.6 15.6L51 20L49.4 15.6L45 14L49.4 12.4Z" />
+              <circle cx="24" cy="28" r="2" fill="currentColor" />
+              <circle cx="40" cy="28" r="2" fill="currentColor" />
+              <circle cx="24" cy="36" r="2" fill="currentColor" />
+              <circle cx="40" cy="36" r="2" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <h1 class="brand-title">Sri Study AI</h1>
+        <p class="brand-subtitle">StudySmart AI — Learn Smarter</p>
+      </div>
+
+      <!-- Sliding Mode Tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <div class="auth-tab-slider" id="authTabSlider"></div>
+        <button type="button" class="auth-tab active" id="tabSignIn" data-mode="signin" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button type="button" class="auth-tab" id="tabSignUp" data-mode="signup" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
+
+      <form id="authForm" class="auth-form" autocomplete="on">
+        <div class="input-group">
+          <label for="usernameInput">Username</label>
+          <div class="input-wrap has-left-icon">
+            <span class="input-left-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="usernameInput"
+              name="username"
+              placeholder="Enter your username (e.g. Sri)"
+              required
+              minlength="2"
+              maxlength="32"
+              autocomplete="username"
+            />
+            <span class="input-focus-bar"></span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="passwordInput">Password</label>
+            <button type="button" class="forgot-pw-link" id="forgotPwBtn">Forgot password?</button>
+          </div>
+          <div class="input-wrap has-left-icon">
+            <span class="input-left-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="passwordInput"
+              name="password"
+              placeholder="Enter password (min 4 chars)"
+              required
+              minlength="4"
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pw-btn eye-toggle" id="togglePwBtn" aria-label="Show password" title="Show / Hide password">
+              👁
+            </button>
+            <span class="input-focus-bar"></span>
+          </div>
+        </div>
+
+        <!-- Extra confirm field only visible in Create Account mode -->
+        <div class="input-group hidden" id="confirmGroup">
+          <label for="confirmPasswordInput">Confirm Password</label>
+          <div class="input-wrap has-left-icon">
+            <span class="input-left-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="confirmPasswordInput"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+            />
+            <span class="input-focus-bar"></span>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="pw-strength-bar" id="pwStrengthBar"></div>
+          </div>
+        </div>
+
+        <p id="forgotPwNotice" class="forgot-pw-notice hidden" role="status"></p>
+        <p id="authError" class="auth-error hidden" role="alert"></p>
+
+        <button type="submit" class="btn-gradient submit-btn" id="authSubmitBtn">
+          <span class="btn-label">Login</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="auth-signup-row" id="authSwitchRow">
+        <span>Don't have an account?</span>
+        <button type="button" class="auth-text-link" id="signUpLink">Sign up</button>
+      </div>
+
+      <div class="auth-divider"><span>or try instantly</span></div>
+
+      <button type="button" class="btn-ghost demo-sri-btn" id="demoSriBtn">
+        <span>✨ Quick Demo Login as <strong>Sri</strong></span>
+      </button>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       2. HIGH-ANIMATION "HI SRI" WELCOME SPLASH OVERLAY
+       ========================================================= -->
+  <section id="welcomeSplash" class="welcome-splash hidden" aria-live="polite">
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="splash-shockwave wave-1" aria-hidden="true"></div>
+    <div class="splash-shockwave wave-2" aria-hidden="true"></div>
+    <div class="splash-stage">
+      <div class="splash-orbital-wrap">
+        <div class="orbital-ring ring-outer"></div>
+        <div class="orbital-ring ring-mid"></div>
+        <div class="orbital-ring ring-inner"></div>
+        <div class="orbit-satellite sat-1" aria-hidden="true"></div>
+        <div class="orbit-satellite sat-2" aria-hidden="true"></div>
+        <div class="orbit-satellite sat-3" aria-hidden="true"></div>
+        <div class="splash-avatar morph-core">
+          <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse class="emblem-orbit eo-1" cx="32" cy="32" rx="24" ry="9" />
+            <ellipse class="emblem-orbit eo-2" cx="32" cy="32" rx="24" ry="9" />
+            <ellipse class="emblem-orbit eo-3" cx="32" cy="32" rx="24" ry="9" />
+            <path class="emblem-star" d="M32 13L36.5 27.5L51 32L36.5 36.5L32 51L27.5 36.5L13 32L27.5 27.5Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="splash-kicker">NATIONAL STUDENT STUDY PORTAL ACTIVATED</div>
+
+      <div class="splash-greeting-wrap">
+        <h2 id="splashGreeting" class="splash-greeting"></h2>
+        <span class="wave-hand" aria-hidden="true">👋</span>
+      </div>
+
+      <p class="splash-sub" id="splashSub">Loading your AI Study Studio...</p>
+
+      <div class="splash-progress-track">
+        <div class="splash-progress-fill" id="splashProgressFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. STUDENT AI STUDY WORKSPACE
+       ========================================================= -->
+  <div id="appView" class="app-shell hidden">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="mini-orb interactive-logo" title="Click to replay greeting">
+            <svg class="brand-emblem mini" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <ellipse class="emblem-orbit eo-1" cx="32" cy="32" rx="24" ry="9" />
+              <ellipse class="emblem-orbit eo-2" cx="32" cy="32" rx="24" ry="9" />
+              <path class="emblem-star" d="M32 13L36.5 27.5L51 32L36.5 36.5L32 51L27.5 36.5L13 32L27.5 27.5Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-title">Sri Study AI</div>
+            <div class="sidebar-tag">Study Assistant</div>
+          </div>
+        </div>
+        <button type="button" class="icon-circle-btn mobile-only" id="closeSidebarBtn" aria-label="Close sidebar">
+          ✕
+        </button>
+      </div>
+
+      <button type="button" class="btn-gradient new-chat-btn" id="newChatBtn">
+        <span>+ New Chat</span>
+      </button>
+
+      <div class="sidebar-section">
+        <div class="section-label">Subjects</div>
+        <div class="subject-pills" id="subjectPills">
+          <button type="button" class="subject-pill active" data-subject="all">All</button>
+          <button type="button" class="subject-pill" data-subject="math">Math</button>
+          <button type="button" class="subject-pill" data-subject="science">Science</button>
+          <button type="button" class="subject-pill" data-subject="history">History</button>
+          <button type="button" class="subject-pill" data-subject="gk">GK</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Study Mode</div>
+        <div class="mode-pills" id="modePills">
+          <button type="button" class="mode-pill active" data-mode="general">Ask Anything</button>
+          <button type="button" class="mode-pill" data-mode="simple">Explain Simple</button>
+          <button type="button" class="mode-pill" data-mode="steps">Step-by-Step</button>
+          <button type="button" class="mode-pill" data-mode="summary">Exam Summary</button>
+          <button type="button" class="mode-pill" data-mode="quiz">Practice Quiz</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section history-section">
+        <div class="section-label">History</div>
+        <ul id="chatHistoryList" class="chat-history-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar-dot" id="userAvatarLetter">S</div>
+          <div class="user-chip-info">
+            <div class="user-chip-name" id="sidebarGreeting">Hi, Sri!</div>
+            <div class="user-chip-status" id="apiStatusMini">Demo Mode</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn-soft" id="openSettingsBtn">⚙ API Key</button>
+          <button type="button" class="btn-soft" id="replayAnimBtn" title="Replay Hi Sri Animation">✨</button>
+          <button type="button" class="btn-soft danger" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-circle-btn" id="toggleSidebarBtn" aria-label="Toggle sidebar">
+            ☰
+          </button>
+          <div class="subject-tags-bar" id="topbarSubjectTags" aria-label="Subject tags">
+            <button type="button" class="subj-tag" data-subject="math">Math</button>
+            <button type="button" class="subj-tag" data-subject="science">Science</button>
+            <button type="button" class="subj-tag" data-subject="history">History</button>
+          </div>
+          <select id="subjectSelect" class="topbar-subject-select" aria-label="Subject selector">
+            <option value="all">Subject: All</option>
+            <option value="math">Subject: Math</option>
+            <option value="science">Subject: Science</option>
+            <option value="history">Subject: History</option>
+            <option value="gk">Subject: General Knowledge</option>
+          </select>
+          <span class="active-mode-badge" id="activeModeBadge">Ask Anything</span>
+        </div>
+
+        <div class="topbar-right-actions">
+          <button type="button" class="live-launch-btn" id="topbarLiveBtn" title="Live Gold Rate, FX, Weather &amp; Trend Analysis">
+            <span class="live-pulse-dot" aria-hidden="true"></span>
+            <span>Live Data</span>
+          </button>
+          <button type="button" class="img-launch-btn" id="topbarImageBtn" title="Create verified study diagrams & illustrations">
+            <span>🎨 Create Image</span>
+          </button>
+          <button type="button" class="quiz-launch-btn" id="topbarQuizBtn" title="Generate a Practice Quiz on any topic">
+            <span>🎯 Quiz Me</span>
+          </button>
+          <button type="button" class="api-badge-btn" id="topbarApiBtn">
+            <span class="api-dot" id="apiStatusDot"></span>
+            <span id="apiStatusLabel">Connect Gemini / ChatGPT Key</span>
+          </button>
+          <div class="topbar-greeting-pill" id="topbarGreetingPill" title="Student Profile">
+            <span class="pulse-dot"></span>
+            <span id="topbarGreetingText">Hi, Sri!</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Feed -->
+      <div id="chatScrollArea" class="chat-scroll-area">
+        <!-- Empty / Welcome Hero State -->
+        <section id="heroEmptyState" class="hero-empty">
+          <div class="floating-symbols" aria-hidden="true">
+            <span class="float-sym s1">∑</span>
+            <span class="float-sym s2">{ }</span>
+            <span class="float-sym s3">⚛</span>
+            <span class="float-sym s4">⚡</span>
+            <span class="float-sym s5">π</span>
+          </div>
+
+          <!-- Compact Friendly AI Robot Avatar Header -->
+          <div class="gov-hero-identity">
+            <div class="hero-orb-float interactive-logo" id="heroLogoOrb" title="Tap friendly AI tutor!">
+              <div class="hero-orb-ring"></div>
+              <div class="hero-orb-ring-inner"></div>
+              <div class="hero-orb-core morph-core">
+                <svg class="brand-emblem robot-mascot-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <line x1="32" y1="8" x2="32" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="32" cy="7" r="3" fill="#0ea5e9" />
+                  <rect x="14" y="16" width="36" height="28" rx="10" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="2.6" />
+                  <circle cx="25" cy="29" r="3.5" fill="currentColor" />
+                  <circle cx="39" cy="29" r="3.5" fill="currentColor" />
+                  <path d="M25 37C27.5 39.5 36.5 39.5 39 37" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M19 48H45" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+                </svg>
+              </div>
+            </div>
+            <div class="gov-hero-copy">
+              <div class="gov-hero-dept">STUDYSMART AI • LEARN SMARTER</div>
+              <h2 class="hero-title" id="heroTitle">Hi, Sri! What are we learning today?</h2>
+              <p class="hero-desc">
+                Ask Math, Science, History, or GK questions, attach study files (up to 500 MB), or launch a topic quiz.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sample Live Q&A Showcase + Typing Indicator -->
+          <div class="sample-qa-showcase" id="sampleQaShowcase">
+            <div class="sample-qa-row user-sample">
+              <div class="sample-user-bubble">Explain photosynthesis in simple terms</div>
+              <span class="sample-avatar user-av">S</span>
+            </div>
+            <div class="sample-qa-row ai-sample">
+              <span class="sample-avatar ai-av" aria-hidden="true">🤖</span>
+              <div class="sample-ai-bubble">
+                <div class="sample-ai-head">
+                  <strong>Sri Study AI</strong>
+                  <span class="sample-typing-pill">
+                    <span class="thinking-dots"><span></span><span></span><span></span></span>
+                    <span>Ready to answer</span>
+                  </span>
+                </div>
+                <ul class="sample-ai-bullets">
+                  <li><strong>Sunlight Capture:</strong> Chlorophyll in green leaves absorbs sunlight energy.</li>
+                  <li><strong>Inputs:</strong> Plants take in water (roots) and carbon dioxide (air).</li>
+                  <li><strong>Output:</strong> Leaves convert them into glucose food + oxygen.</li>
+                </ul>
+                <button type="button" class="sample-try-btn" id="trySampleBtn" data-prompt="Explain photosynthesis in simple terms">
+                  Ask this live →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Moveable Interactive 5-Node Circular Workflow Banner -->
+          <div class="gov-workflow-banner" id="govWorkflowBanner" aria-label="Interactive 5-step portal workflow">
+            <div class="wf-banner-bg-grid" aria-hidden="true"></div>
+            <div class="wf-banner-head">
+              <div class="wf-banner-title-group">
+                <span class="wf-official-pill">PORTAL WORKFLOW</span>
+                <span class="wf-banner-title">How Sri Study AI Processes Your Request</span>
+              </div>
+              <div class="wf-banner-controls">
+                <span class="wf-stage-counter" id="wfStageCounter">Stage 01 / 05</span>
+                <button type="button" class="wf-ctrl-btn" id="wfPrevBtn" aria-label="Previous workflow stage" title="Previous stage">‹</button>
+                <button type="button" class="wf-ctrl-btn" id="wfPauseBtn" aria-label="Pause auto animation" title="Pause / Resume motion">⏸</button>
+                <button type="button" class="wf-ctrl-btn" id="wfNextBtn" aria-label="Next workflow stage" title="Next stage">›</button>
+              </div>
+            </div>
+
+            <div class="wf-track-viewport">
+              <div class="wf-rail-base" aria-hidden="true">
+                <div class="wf-rail-chevrons"></div>
+                <div class="wf-rail-progress" id="wfRailProgress"></div>
+                <div class="wf-rail-glider" id="wfRailGlider"></div>
+              </div>
+
+              <div class="wf-nodes-row" id="workflowTrack">
+                <button type="button" class="wf-node is-active" data-step="0" data-action="mode">
+                  <span class="wf-circle-wrap">
+                    <span class="wf-orbit-ring" aria-hidden="true"></span>
+                    <span class="wf-step-num">01</span>
+                    <span class="wf-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="wf-node-title">Select Mode</span>
+                  <span class="wf-node-sub">Simple / Steps / Exam</span>
+                </button>
+
+                <button type="button" class="wf-node" data-step="1" data-action="gk">
+                  <span class="wf-circle-wrap">
+                    <span class="wf-orbit-ring" aria-hidden="true"></span>
+                    <span class="wf-step-num">02</span>
+                    <span class="wf-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="wf-node-title">Ask GK / Math</span>
+                  <span class="wf-node-sub">&lt; 0.4s Verified Answer</span>
+                </button>
+
+                <button type="button" class="wf-node" data-step="2" data-action="attach">
+                  <span class="wf-circle-wrap">
+                    <span class="wf-orbit-ring" aria-hidden="true"></span>
+                    <span class="wf-step-num">03</span>
+                    <span class="wf-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <polyline points="9 15 12 12 15 15"></polyline>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="wf-node-title">Attach Study PDF</span>
+                  <span class="wf-node-sub">Up to 500 MB Drag-Drop</span>
+                </button>
+
+                <button type="button" class="wf-node" data-step="3" data-action="verify">
+                  <span class="wf-circle-wrap">
+                    <span class="wf-orbit-ring" aria-hidden="true"></span>
+                    <span class="wf-step-num">04</span>
+                    <span class="wf-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="wf-node-title">Accuracy Check</span>
+                  <span class="wf-node-sub">Zero Hallucination Filter</span>
+                </button>
+
+                <button type="button" class="wf-node" data-step="4" data-action="quiz">
+                  <span class="wf-circle-wrap">
+                    <span class="wf-orbit-ring" aria-hidden="true"></span>
+                    <span class="wf-step-num">05</span>
+                    <span class="wf-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="wf-node-title">Practice Quiz</span>
+                  <span class="wf-node-sub">1–100 Interactive MCQs</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wf-active-detail-bar" id="wfActiveDetailBar">
+              <div class="wf-detail-copy">
+                <span class="wf-detail-dot" aria-hidden="true"></span>
+                <span id="wfDetailText"><strong>Stage 01 — Select Mode:</strong> Pick Ask Anything, Explain Simple, Step-by-Step, or Exam Summary from the left menu.</span>
+              </div>
+              <button type="button" class="wf-try-btn" id="wfTryBtn">Run Stage →</button>
+            </div>
+          </div>
+
+          <div class="prompt-grid" id="promptGrid">
+            <button type="button" class="prompt-card" data-prompt="Explain how photosynthesis works in simple steps for a student.">
+              <span class="prompt-cat-tag">MODULE 01 • SCIENCE</span>
+              <span class="prompt-icon">🌱</span>
+              <span class="prompt-title">Science Made Simple</span>
+              <span class="prompt-sub">Explain photosynthesis step by step</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Summarize the French Revolution: 3 key causes and 3 key outcomes.">
+              <span class="prompt-cat-tag">MODULE 02 • HISTORY</span>
+              <span class="prompt-icon">📚</span>
+              <span class="prompt-title">Study Summary</span>
+              <span class="prompt-sub">Key causes &amp; outcomes made easy</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Show me how to solve quadratic equations using a clear example.">
+              <span class="prompt-cat-tag">MODULE 03 • MATHEMATICS</span>
+              <span class="prompt-icon">📐</span>
+              <span class="prompt-title">Math Solver</span>
+              <span class="prompt-sub">Solve quadratic equations clearly</span>
+            </button>
+            <button type="button" class="prompt-card" id="heroQuizCard" data-quiz-trigger="true">
+              <span class="prompt-cat-tag">MODULE 04 • ASSESSMENT</span>
+              <span class="prompt-icon">🎯</span>
+              <span class="prompt-title">Practice Quiz</span>
+              <span class="prompt-sub">Enter any topic &amp; generate quiz questions</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="What is today gold rate and live trend analysis?">
+              <span class="prompt-cat-tag">MODULE 05 • LIVE MARKET</span>
+              <span class="prompt-icon">🥇</span>
+              <span class="prompt-title">Today's Gold Rate</span>
+              <span class="prompt-sub">Live 24K / 22K / 18K rate &amp; 7-day trend</span>
+            </button>
+            <button type="button" class="prompt-card" id="heroLiveCard" data-live-trigger="true">
+              <span class="prompt-cat-tag">MODULE 06 • LIVE ANALYTICS</span>
+              <span class="prompt-icon">📊</span>
+              <span class="prompt-title">Live Data Analysis</span>
+              <span class="prompt-sub">Analyze live Gold, FX, Weather &amp; Crypto trends</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Chat Messages -->
+        <div id="chatFeed" class="chat-feed hidden"></div>
+      </div>
+
+      <!-- Prompt Composer + Quick Suggestion Chips + Mic -->
+      <footer class="composer-wrap">
+        <div class="quick-chips-bar" id="quickChipsBar" aria-label="Quick study suggestions">
+          <button type="button" class="quick-sug-chip live-chip" data-action="live" data-prompt="Today gold rate">🥇 Today Gold Rate</button>
+          <button type="button" class="quick-sug-chip live-chip" data-action="live-studio">📊 Live Data Analysis</button>
+          <button type="button" class="quick-sug-chip img-chip" data-action="image">🎨 Create image</button>
+          <button type="button" class="quick-sug-chip" data-action="math" data-prompt="Solve x^2 - 5x + 6 = 0 step by step">📐 Solve math</button>
+          <button type="button" class="quick-sug-chip" data-action="summary" data-prompt="Summarize the French Revolution: 3 key causes and 3 key outcomes.">📝 Summarize notes</button>
+          <button type="button" class="quick-sug-chip" data-action="quiz">🎯 Quiz me</button>
+          <button type="button" class="quick-sug-chip" data-action="science" data-prompt="Explain photosynthesis in simple terms">🌱 Explain photosynthesis</button>
+        </div>
+        <div id="typingStatusPill" class="typing-status-pill hidden" aria-live="polite">
+          <span class="typing-pill-dot"></span>
+          <span>Typing study prompt...</span>
+        </div>
+        <div id="attachmentBar" class="attachment-bar hidden" aria-live="polite"></div>
+        <form id="chatForm" class="composer-box">
+          <div class="composer-typing-wave" aria-hidden="true"></div>
+          <div class="typing-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <input
+            type="file"
+            id="fileInput"
+            class="hidden"
+            multiple
+            accept=".txt,.md,.csv,.json,.xml,.yaml,.yml,.py,.js,.ts,.jsx,.tsx,.html,.css,.java,.c,.cpp,.h,.sql,.log,.pdf,.png,.jpg,.jpeg,.webp,.gif"
+          />
+          <button
+            type="button"
+            class="attach-btn"
+            id="attachFileBtn"
+            title="Attach study files up to 500 MB (notes, CSV, images, PDF)"
+            aria-label="Attach files"
+          >
+            <span class="attach-halo" aria-hidden="true"></span>
+            <span class="attach-core">
+              <svg class="upload-logo-svg" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="uploadDocGrad" x1="4" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#22d3ee" />
+                    <stop offset="52%" stop-color="#818cf8" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                  <linearGradient id="uploadArrowGrad" x1="16" y1="12" x2="16" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#34d399" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="upload-doc-body"
+                  d="M7 5.5C7 4.12 8.12 3 9.5 3H18.2L24.5 9.3V25.5C24.5 26.88 23.38 28 22 28H9.5C8.12 28 7 26.88 7 25.5V5.5Z"
+                  fill="rgba(15, 23, 42, 0.78)"
+                  stroke="url(#uploadDocGrad)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  class="upload-doc-fold"
+                  d="M18 3V8.2C18 8.92 18.58 9.5 19.3 9.5H24.5"
+                  stroke="#38bdf8"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <g class="upload-arrow-group">
+                  <path
+                    d="M15.75 23V13.2M15.75 13.2L11.8 17.15M15.75 13.2L19.7 17.15"
+                    stroke="url(#uploadArrowGrad)"
+                    stroke-width="2.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <path
+                  class="upload-spark"
+                  d="M26.5 2.5L27.2 4.3L29 5L27.2 5.7L26.5 7.5L25.8 5.7L24 5L25.8 4.3Z"
+                  fill="#fde047"
+                />
+              </svg>
+            </span>
+          </button>
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask your question..."
+          ></textarea>
+          <button
+            type="button"
+            class="mic-btn"
+            id="micBtn"
+            title="Speak your study question"
+            aria-label="Voice input microphone"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+            <span class="send-icon">↑</span>
+          </button>
+        </form>
+        <p class="composer-note" id="composerNote">
+          Tip: Add your free Google Gemini API key (or OpenAI key) in <strong>API Key</strong> settings to unlock live answers for any topic.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Global Full-Workspace Drag & Drop Overlay -->
+    <div id="globalDropOverlay" class="global-drop-overlay" aria-hidden="true">
+      <div class="global-drop-card">
+        <div class="global-drop-icon" aria-hidden="true">📂</div>
+        <div class="global-drop-title">Drop files anywhere to attach</div>
+        <div class="global-drop-sub">Supports PDF, notes, code, CSV, and images up to 500 MB</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. API KEY & MODEL SETTINGS MODAL
+       ========================================================= -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">AI Engine Settings</h3>
+          <p class="modal-sub">Keys stay saved only in your own browser storage.</p>
+        </div>
+        <button type="button" class="icon-circle-btn" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="providerSelect">AI Provider</label>
+          <select id="providerSelect" class="styled-select">
+            <option value="instant">Instant Study Search + Math (No Key — &lt; 0.4s)</option>
+            <option value="groq">Groq Cloud (Free Key — Sub-Second AI!)</option>
+            <option value="openrouter">OpenRouter (Free Key — ChatGPT/Gemini-Class Models)</option>
+            <option value="ollama">Ollama (Free Local AI — No API Key)</option>
+            <option value="gemini">Google Gemini (Cloud API Key)</option>
+            <option value="openai">OpenAI (ChatGPT API Key)</option>
+          </select>
+        </div>
+
+        <div class="input-group hidden" id="instantHintGroup">
+          <p class="hint-line">
+            ⚡ <strong>Zero-Wait Study Engine (&lt; 0.4s):</strong> Solves arithmetic/algebra equations in under 1 ms locally and searches live study summaries with no API key required.
+          </p>
+        </div>
+
+        <div class="input-group hidden" id="ollamaUrlGroup">
+          <label for="ollamaUrlInput">Ollama Local Server URL</label>
+          <div class="input-wrap">
+            <input type="text" id="ollamaUrlInput" value="http://localhost:11434" placeholder="http://localhost:11434" />
+          </div>
+          <p class="hint-line">
+            100% free, no API key &amp; no age check. Install from
+            <a href="https://ollama.com/download" target="_blank" rel="noreferrer noopener">ollama.com</a>
+            and run <code>ollama pull qwen2.5:0.5b</code> (ultra-fast, 398 MB).
+          </p>
+        </div>
+
+        <div class="input-group" id="apiKeyGroup">
+          <label for="apiKeyInput">API Key</label>
+          <div class="input-wrap">
+            <input type="password" id="apiKeyInput" placeholder="Paste your Groq, Gemini, or OpenAI API key" />
+            <button type="button" class="toggle-pw-btn" id="toggleApiKeyBtn">Show</button>
+          </div>
+          <p class="hint-line" id="apiKeyHint">
+            Get a free Groq API key (~0.2s AI!) from
+            <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer noopener">Groq Console</a>.
+          </p>
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="modelSelect">Model</label>
+            <button type="button" class="text-action-btn" id="refreshModelsBtn">↻ Detect Models</button>
+          </div>
+          <select id="modelSelect" class="styled-select"></select>
+        </div>
+
+        <p id="settingsStatus" class="settings-status"></p>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-ghost" id="clearKeyBtn">Clear Key</button>
+        <button type="button" class="btn-gradient" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. PRACTICE QUIZ TOPIC GENERATOR MODAL
+       ========================================================= -->
+  <div id="quizModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+    <div class="modal-card quiz-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="quizModalTitle">🎯 Practice Quiz Generator</h3>
+          <p class="modal-sub">Enter any subject or topic and test yourself with instant interactive questions.</p>
+        </div>
+        <button type="button" class="icon-circle-btn" id="closeQuizBtn" aria-label="Close quiz setup">✕</button>
+      </div>
+
+      <form id="quizForm" class="modal-body">
+        <div class="input-group">
+          <label for="quizTopicInput">Topic Heading</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="quizTopicInput"
+              placeholder="e.g. Matrix, Photosynthesis, Python Loops (typos auto-fixed)"
+              autocomplete="off"
+            />
+            <span class="input-focus-bar"></span>
+          </div>
+          <div class="quiz-quick-topics" id="quizQuickTopics">
+            <button type="button" class="quiz-chip" data-topic="Matrices &amp; Calculus">Matrices</button>
+            <button type="button" class="quiz-chip" data-topic="Physics Formulas &amp; Motion">Physics</button>
+            <button type="button" class="quiz-chip" data-topic="Photosynthesis &amp; Cells">Biology</button>
+            <button type="button" class="quiz-chip" data-topic="Acids, Bases &amp; pH">Chemistry</button>
+            <button type="button" class="quiz-chip" data-topic="History &amp; Geography">History &amp; Geo</button>
+            <button type="button" class="quiz-chip" data-topic="General Knowledge (GK)">GK</button>
+            <button type="button" class="quiz-chip" data-topic="Trigonometry &amp; Algebra">Math</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="quizFileInput">Attach Study File / PDF (Optional — generate questions from it)</label>
+          <div class="quiz-file-row">
+            <input
+              type="file"
+              id="quizFileInput"
+              class="hidden"
+              multiple
+              accept=".txt,.md,.csv,.json,.xml,.yaml,.yml,.py,.js,.ts,.jsx,.tsx,.html,.css,.java,.c,.cpp,.h,.sql,.log,.pdf,.png,.jpg,.jpeg,.webp,.gif"
+            />
+            <button type="button" class="btn-soft quiz-attach-btn" id="quizAttachBtn">
+              📎 Upload PDF / Notes
+            </button>
+            <span id="quizFileStatus" class="quiz-file-status">No file attached</span>
+          </div>
+        </div>
+
+        <div class="quiz-options-row">
+          <div class="input-group">
+            <label for="quizCountInput">Number of Questions (1–100)</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="quizCountInput"
+                min="1"
+                max="100"
+                value="5"
+                placeholder="Type 5, 10, 50..."
+              />
+              <span class="input-focus-bar"></span>
+            </div>
+            <div class="quiz-count-pills" id="quizCountPills">
+              <button type="button" class="quiz-chip" data-count="5">5</button>
+              <button type="button" class="quiz-chip" data-count="10">10</button>
+              <button type="button" class="quiz-chip" data-count="25">25</button>
+              <button type="button" class="quiz-chip" data-count="50">50</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="quizDiffSelect">Difficulty</label>
+            <select id="quizDiffSelect" class="styled-select">
+              <option value="Easy">Easy (Basics)</option>
+              <option value="Medium" selected>Medium (Standard)</option>
+              <option value="Hard">Exam Prep</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="quizError" class="auth-error hidden" role="alert"></p>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" id="quizCancelBtn">Cancel</button>
+          <button type="submit" class="btn-gradient" id="generateQuizBtn">✨ Generate Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. VERIFIED STUDY IMAGE & DIAGRAM STUDIO MODAL
+       ========================================================= -->
+  <div id="imageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+    <div class="modal-card image-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="imageModalTitle">🎨 Study Image &amp; Diagram Creator</h3>
+          <p class="modal-sub">Generate crisp, scientifically accurate diagrams and study illustrations with zero distorted labels.</p>
+        </div>
+        <button type="button" class="icon-circle-btn" id="closeImageBtn" aria-label="Close image studio">✕</button>
+      </div>
+
+      <form id="imageForm" class="modal-body">
+        <div class="input-group">
+          <label for="imagePromptInput">What study image or diagram should I create?</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="imagePromptInput"
+              placeholder="e.g. Photosynthesis diagram, Solar System (8 planets), Water Cycle, Human Heart..."
+              autocomplete="off"
+            />
+            <span class="input-focus-bar"></span>
+          </div>
+          <div class="quiz-quick-topics" id="imageQuickTopics">
+            <button type="button" class="quiz-chip" data-img-topic="Photosynthesis diagram">🌱 Photosynthesis</button>
+            <button type="button" class="quiz-chip" data-img-topic="Solar System diagram">🪐 Solar System</button>
+            <button type="button" class="quiz-chip" data-img-topic="Water Cycle diagram">💧 Water Cycle</button>
+            <button type="button" class="quiz-chip" data-img-topic="Plant Cell labeled diagram">🌿 Plant Cell</button>
+            <button type="button" class="quiz-chip" data-img-topic="Human Heart diagram">❤️ Human Heart</button>
+            <button type="button" class="quiz-chip" data-img-topic="Structure of an Atom diagram">⚛️ Atom</button>
+            <button type="button" class="quiz-chip" data-img-topic="DNA Double Helix diagram">🧬 DNA</button>
+            <button type="button" class="quiz-chip" data-img-topic="Pythagorean Theorem right triangle">📐 Pythagoras</button>
+            <button type="button" class="quiz-chip" data-img-topic="Volcano cross section diagram">🌋 Volcano</button>
+            <button type="button" class="quiz-chip" data-img-topic="Matrix multiplication diagram">📊 Matrix</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="imageStyleSelect">Illustration Style</label>
+          <select id="imageStyleSelect" class="styled-select">
+            <option value="diagram" selected>Labeled Academic Diagram (Recommended)</option>
+            <option value="poster">Exam Revision Visual Poster</option>
+            <option value="illustration">Illustrated Concept Artwork</option>
+          </select>
+        </div>
+
+        <p id="imageError" class="auth-error hidden" role="alert"></p>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" id="imageCancelBtn">Cancel</button>
+          <button type="submit" class="btn-gradient" id="generateImageBtn">✨ Create Accurate Image</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Image Zoom Lightbox -->
+  <div id="imageLightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Full image preview">
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle" class="lightbox-title">Study Illustration</span>
+        <div class="lightbox-actions">
+          <a id="lightboxDownloadBtn" class="btn-soft lightbox-dl" download="sri-study-image.png" href="#">⬇ Download PNG</a>
+          <button type="button" class="icon-circle-btn" id="closeLightboxBtn" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Generated study illustration preview" />
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. LIVE DATA & TREND ANALYSIS STUDIO MODAL
+       ========================================================= -->
+  <div id="liveDataModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="liveModalTitle">
+    <div class="modal-card live-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="liveModalTitle">📊 Live Data &amp; Trend Analysis Studio</h3>
+          <p class="modal-sub">Real-time Gold/Silver rates, FX currencies, weather forecasts &amp; crypto statistics with interactive trend charts.</p>
+        </div>
+        <button type="button" class="icon-circle-btn" id="closeLiveModalBtn" aria-label="Close live data studio">✕</button>
+      </div>
+
+      <form id="liveDataForm" class="modal-body">
+        <div class="live-ticker-bar">
+          <div class="live-ticker-head">
+            <span class="live-badge-pill"><span class="live-pulse-dot" aria-hidden="true"></span> LIVE SNAPSHOT</span>
+            <div class="live-ticker-controls">
+              <span id="liveTickerUpdated" class="live-ticker-updated">Ready to fetch</span>
+              <button type="button" class="text-action-btn" id="refreshLiveTickerBtn">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="live-ticker-grid" id="liveTickerGrid">
+            <div class="live-kpi-mini">
+              <span class="lk-label">Gold 24K (10g)</span>
+              <strong class="lk-val" id="liveTickerGold24">—</strong>
+            </div>
+            <div class="live-kpi-mini">
+              <span class="lk-label">Gold 22K (10g)</span>
+              <strong class="lk-val" id="liveTickerGold22">—</strong>
+            </div>
+            <div class="live-kpi-mini">
+              <span class="lk-label">Silver (1 kg)</span>
+              <strong class="lk-val" id="liveTickerSilver">—</strong>
+            </div>
+            <div class="live-kpi-mini">
+              <span class="lk-label">USD → INR</span>
+              <strong class="lk-val" id="liveTickerFx">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Select Live Analysis Dataset</label>
+          <div class="quiz-quick-topics" id="liveTopicChips">
+            <button type="button" class="quiz-chip active" data-live-kind="gold">🥇 Gold Rate &amp; Trend</button>
+            <button type="button" class="quiz-chip" data-live-kind="silver">🥈 Silver &amp; Gold/Silver Ratio</button>
+            <button type="button" class="quiz-chip" data-live-kind="fx">💱 Currency FX</button>
+            <button type="button" class="quiz-chip" data-live-kind="weather">🌤️ Weather Forecast</button>
+            <button type="button" class="quiz-chip" data-live-kind="crypto">₿ Crypto Live</button>
+            <button type="button" class="quiz-chip" data-live-kind="overview">📈 All-Market Analysis</button>
+          </div>
+        </div>
+
+        <div id="liveMetalOptions" class="quiz-options-row">
+          <div class="input-group">
+            <label for="liveCurrencySelect">Currency</label>
+            <select id="liveCurrencySelect" class="styled-select">
+              <option value="INR" selected>INR (₹ Indian Rupee)</option>
+              <option value="USD">USD ($ US Dollar)</option>
+              <option value="AED">AED (د.إ UAE Dirham)</option>
+              <option value="EUR">EUR (€ Euro)</option>
+              <option value="GBP">GBP (£ British Pound)</option>
+              <option value="SGD">SGD (S$ Singapore Dollar)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="livePuritySelect">Purity (Gold)</label>
+            <select id="livePuritySelect" class="styled-select">
+              <option value="24" selected>24K (99.9% Pure)</option>
+              <option value="22">22K (91.6% Standard)</option>
+              <option value="18">18K (75.0% Jewellery)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="liveWeightInput">Weight (Grams)</label>
+            <div class="input-wrap">
+              <input type="number" id="liveWeightInput" min="0.1" max="10000" step="0.1" value="10" />
+              <span class="input-focus-bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="liveFxOptions" class="quiz-options-row hidden">
+          <div class="input-group">
+            <label for="liveFxAmountInput">Amount</label>
+            <div class="input-wrap">
+              <input type="number" id="liveFxAmountInput" min="0.01" step="any" value="100" />
+              <span class="input-focus-bar"></span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="liveFxFromSelect">From</label>
+            <select id="liveFxFromSelect" class="styled-select">
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+              <option value="SAR">SAR</option>
+              <option value="SGD">SGD</option>
+              <option value="JPY">JPY</option>
+              <option value="INR">INR</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="liveFxToSelect">To</label>
+            <select id="liveFxToSelect" class="styled-select">
+              <option value="INR" selected>INR</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="AED">AED</option>
+              <option value="JPY">JPY</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="liveWeatherOptions" class="input-group hidden">
+          <label for="liveCityInput">City Name</label>
+          <div class="input-wrap">
+            <input type="text" id="liveCityInput" value="Chennai" placeholder="e.g. Chennai, Mumbai, Delhi, London, Tokyo" autocomplete="off" />
+            <span class="input-focus-bar"></span>
+          </div>
+        </div>
+
+        <div id="liveCryptoOptions" class="quiz-options-row hidden">
+          <div class="input-group">
+            <label for="liveCryptoCoinSelect">Cryptocurrency</label>
+            <select id="liveCryptoCoinSelect" class="styled-select">
+              <option value="BTC" selected>Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+              <option value="SOL">Solana (SOL)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="liveCryptoCurSelect">Quote Currency</label>
+            <select id="liveCryptoCurSelect" class="styled-select">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="liveEstimateBanner" class="live-estimate-banner hidden" aria-live="polite"></div>
+
+        <p id="liveModalError" class="auth-error hidden" role="alert"></p>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" id="liveModalCancelBtn">Cancel</button>
+          <button type="submit" class="btn-gradient" id="runLiveAnalysisBtn">📊 Run Live Analysis in Chat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
